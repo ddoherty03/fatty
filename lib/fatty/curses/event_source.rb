@@ -87,6 +87,16 @@ module Fatty
           Command.session(:active, :terminal_paste, text: raw.last)
         elsif (ev = @key_decoder.decode(raw))
           ev = apply_key_modifiers(ev, raw)
+          Fatty.debug(
+            :key_event,
+            tag: :keyevent,
+            raw: raw.inspect,
+            key: ev.key,
+            text: ev.text.inspect,
+            ctrl: ev.ctrl?,
+            meta: ev.meta?,
+            shift: ev.shift?,
+          )
           if ev.key == :resize
             Command.terminal(:resize)
           else
@@ -204,6 +214,8 @@ module Fatty
         nxt = with_window_timeout(escape_lookahead_ms) { window.getch }
         return ch if nxt == -1 || !nxt
 
+        log_keycode(nxt)
+
         if csi_prefix?(nxt)
           suffix = read_escape_suffix
           seq = "[" + suffix
@@ -221,6 +233,7 @@ module Fatty
           if suffix == -1 || !suffix
             [ch, nxt]
           else
+            log_keycode(suffix)
             [ch, nxt, suffix]
           end
         else
@@ -257,8 +270,6 @@ module Fatty
       end
 
       def log_keycode(ch)
-        return unless Fatty::Config.config.dig(:log, :tags)&.include?(:keycode)
-
         Fatty.debug(
           :curses_getch,
           tag: :keycode,
@@ -334,6 +345,7 @@ module Fatty
           if ch == -1 || !ch
             done = true
           else
+            log_keycode(ch)
             char = raw_char_to_s(ch)
             if char.bytesize != 1 || !char.ord.between?(0x20, 0x7e)
               push_pending_raw(ch)

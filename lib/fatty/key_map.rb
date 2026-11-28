@@ -194,8 +194,7 @@ module Fatty
 
     def resolve(event, contexts: [])
       result = binding_for(event, contexts: contexts)
-      map_str = "#{event} -> #{result.inspect} in contexts: #{contexts} "
-      Fatty.debug("KeyMap#resolve: #{map_str}", tag: :keybinding)
+      Fatty.debug(:key_binding, tag: :keybinding, key: event.to_s, contexts: contexts, binding: result)
       result
     end
 
@@ -207,18 +206,20 @@ module Fatty
         if binding.is_a?(Array)
           action = binding[0]
           args = binding[1..] || []
-          Fatty.debug("KeyMap.resolve_action: action: #{action.inspect}, args: #{args.inspect}", tag: :keybinding)
+          Fatty.debug(:key_action, tag: :keybinding, key: event.to_s, action: action, args: args)
           [action, args]
         else
-          Fatty.debug("KeyMap.resolve_action: action: #{binding.inspect}, args: []", tag: :keybinding)
+          Fatty.debug(:key_action, tag: :keybinding, key: event.to_s, action: binding, args: [])
           [binding, []]
         end
       elsif event&.printable? && (contexts.include?(:text) || contexts.include?(:pager_input))
         # Default: treat printable characters as a self-insert but only in
         # those contexts designed to take text input, not contexts like
         # :paging where keys are meant for control.
+        Fatty.debug(:key_action, tag: :keybinding, key: event.to_s, action: :self_insert, args: [event.text])
         [:self_insert, [event.text]]
       else
+        Fatty.debug(:key_action, tag: :keybinding, key: event.to_s, action: nil, args: [])
         [nil, []]
       end
     end
@@ -275,6 +276,7 @@ module Fatty
         next unless map
 
         result = map[gest]
+        Fatty.debug(:key_binding_context, tag: :keybinding, key: event.to_s, context: ctx, binding: result)
         break if result
       end
       result

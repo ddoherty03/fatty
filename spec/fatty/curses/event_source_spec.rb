@@ -30,6 +30,37 @@ module Fatty
         allow(::Curses).to receive(:get_key_modifiers).and_return(0) if ::Curses.respond_to?(:get_key_modifiers)
       end
 
+      it "logs a complete escape key from raw reads through user decoding and binding with all tags" do
+        allow(Fatty::Config).to receive_messages(
+          config: { log: { tags: [:all] } },
+          keydefs: { xterm: { sequences: { custom: { sequence: "\e[99~", key: :f99, ctrl: true } } } },
+        )
+        output = StringIO.new
+        logger = ::Logger.new(output)
+        logger.formatter = Fatty::Logger::JsonFormatter.new
+        allow(Fatty::Logger).to receive(:logger).and_return(logger)
+        allow(window).to receive(:timeout=)
+        allow(window).to receive(:getch).and_return(27, "[", "9", "9", "~", nil)
+        decoder = KeyDecoder.new(env: { terminal: "xterm" })
+        input = EventSource.new(context: context, key_decoder: decoder)
+        map = Fatty::KeyMap.new
+        map.bind(context: :terminal, key: :f99, ctrl: true, action: :show_keybindings)
+
+        command = input.next_event
+        result = map.resolve_action(command.payload[:event], contexts: [:input, :terminal])
+        expect(result).to eq([:show_keybindings, []])
+        expect(input.next_event).to be_nil
+
+        records = output.string.lines.map { |line| JSON.parse(line, symbolize_names: true) }
+        reads = records.select { |record| record[:event] == "curses_getch" }
+        expect(reads.map { |record| record[:ch_inspect] }).to eq(["27", '"["', '"9"', '"9"', '"~"'])
+        expect(records).to include(hash_including(event: "keydef_sequence"))
+        expect(records).to include(hash_including(event: "key_decode", terminal: "xterm", key: "f99", ctrl: true))
+        expect(records).to include(hash_including(event: "key_event", key: "f99", ctrl: true))
+        expect(records).to include(hash_including(event: "key_binding", contexts: ["input", "terminal"]))
+        expect(records).to include(hash_including(event: "key_action", action: "show_keybindings"))
+      end
+
       describe "modal input windows" do
         it "polls the current modal and returns to shell input after it closes" do
           modal = instance_double(::Curses::Window)

@@ -78,7 +78,17 @@ module Fatty
           else
             decode_single(raw)
           end
-        Fatty.debug("#{self.class}#decode(raw: #{raw}) -> #{result}", tag: :keycode)
+        Fatty.debug(
+          :key_decode,
+          tag: :keycode,
+          terminal: env[:terminal],
+          raw: raw.inspect,
+          key: result&.key,
+          text: result&.text.inspect,
+          ctrl: result&.ctrl?,
+          meta: result&.meta?,
+          shift: result&.shift?,
+        )
         result
       end
 
@@ -88,6 +98,7 @@ module Fatty
 
       def decode_csi(raw)
         if (spec = @sequence_map["\e[#{raw.last}"])
+          Fatty.debug(:keydef_sequence, tag: :keycode, raw: raw.inspect, mapping: spec)
           return KeyEvent.new(**spec, raw: raw)
         end
 
@@ -203,6 +214,7 @@ module Fatty
             ev
           end
         else
+          Fatty.debug(:key_decode_fallback, tag: :keycode, raw: ch.inspect)
           fallback_decode(ch)
         end
       end

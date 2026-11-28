@@ -1379,6 +1379,27 @@ tags:
 #+end_src
 
 ** Key code definitions =keydefs.yml=
+To trace a keypress from curses input through decoding and action selection,
+enable these debug tags in =config.yml=:
+
+#+begin_src yaml :tangle no
+log:
+  level: debug
+  tags:
+    - keycode
+    - keyevent
+    - keybinding
+#+end_src
+
+The log records =curses_getch= for individual input values (including escape
+sequence lookahead), =key_decode= for the assembled input and decoded key,
+=key_event= after Windows modifier recovery, and =key_binding_context=,
+=key_binding=, and =key_action= for context lookup and action selection.
+The decoder includes the terminal name used for =keydefs.yml=. A nil binding
+is a lookup miss; printable input can still select =self_insert=. Idle polls
+are omitted. These debug records include typed characters, so enable them
+when diagnosing input and turn them off afterward.
+
 Most keys are named correctly by curses.  Some terminal emulators, multiplexers,
 or keyboard modes emit numeric keycodes that curses does not name usefully.
 The =keydefs.yml= file lets you assign names and modifiers to those numeric

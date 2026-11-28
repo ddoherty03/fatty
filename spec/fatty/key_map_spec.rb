@@ -13,6 +13,21 @@ module Fatty
       Fatty::MouseEvent.new(button: button, ctrl: ctrl, meta: meta, shift: shift)
     end
 
+    it "logs self insertion and unmapped actions after a binding miss" do
+      map = Fatty::KeyMap.new
+      allow(Fatty).to receive(:debug)
+      event = Fatty::KeyEvent.new(key: :a, text: "a")
+
+      expect(map.resolve_action(event, contexts: [:text])).to eq([:self_insert, ["a"]])
+      expect(Fatty).to have_received(:debug).with(
+        :key_action, tag: :keybinding, key: "a", action: :self_insert, args: ["a"]
+      )
+      expect(map.resolve_action(event, contexts: [:paging])).to eq([nil, []])
+      expect(Fatty).to have_received(:debug).with(
+        :key_action, tag: :keybinding, key: "a", action: nil, args: []
+      )
+    end
+
     it "gives keypad Enter the same default acceptance actions as Enter" do
       km = Fatty::Keymaps.emacs
       {
