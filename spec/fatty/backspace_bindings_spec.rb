@@ -73,10 +73,14 @@ RSpec.describe "Backspace bindings" do
     expect(Fatty::Curses::KeyDecoder.new(env: { terminal: :xterm }).decode(60664).key).to eq(:custom_backspace)
   end
 
-  it "keeps forward Delete and the pager's Control-h binding" do
-    decoder = Fatty::Curses::KeyDecoder.new
-    map = Fatty::Keymaps.emacs
-    expect(map.resolve(decoder.decode(Curses::KEY_DC), contexts: :text)).to eq(:delete_char_forward)
-    expect(map.resolve(decoder.decode(8), contexts: [:paging, :terminal])).to eq(:page_up)
+  ["ncurses 6.5", "PDCursesMod 4.5.4"].each do |backend|
+    it "keeps forward Delete and the pager's Control-h binding with #{backend}" do
+      stub_const("Curses::VERSION", backend)
+      decoder = Fatty::Curses::KeyDecoder.new
+      map = Fatty::Keymaps.emacs
+      expect(map.resolve(decoder.decode(Curses::KEY_DC), contexts: :text)).to eq(:delete_char_forward)
+      event = Fatty::KeyEvent.new(key: :h, ctrl: true)
+      expect(map.resolve(event, contexts: [:paging, :terminal])).to eq(:page_up)
+    end
   end
 end
