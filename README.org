@@ -1379,6 +1379,14 @@ tags:
 #+end_src
 
 ** Key code definitions =keydefs.yml=
+When =fatty= receives a keycode that it does not know how to name, it
+sends an alert message that tells what keycode was received and the
+current terminal name as detected by fatty.  You can use that
+information to give that code a name, including any modifiers, by
+editing the =keydefs.yml= file as described in this section.  Similar
+information can be found at the top of the =fatty= help message invoked
+with =M-?=.
+
 To trace a keypress from curses input through decoding and action selection,
 enable these debug tags in =config.yml=:
 
