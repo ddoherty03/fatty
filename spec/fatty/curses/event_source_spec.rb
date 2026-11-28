@@ -214,8 +214,8 @@ module Fatty
           let(:raw_code) { 8 }
           let(:flags) { 0 }
 
-          it "preserves the established Ctrl-H alias" do
-            expect(source.next_event.payload.fetch(:event).to_s).to eq("C-h")
+          it "recognizes ordinary Windows Backspace" do
+            expect(source.next_event.payload.fetch(:event).to_s).to eq("backspace")
           end
         end
 

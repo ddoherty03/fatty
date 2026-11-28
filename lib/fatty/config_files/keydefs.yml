@@ -11,3 +11,8 @@ tmux:
   572:
     key: right
     ctrl: true
+
+# Windows console Backspace is BS (8), unlike ncurses KEY_BACKSPACE.
+windows-terminal:
+  8:
+    key: backspace

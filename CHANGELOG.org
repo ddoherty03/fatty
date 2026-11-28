@@ -6,6 +6,16 @@
    user would find useful.
 5. Give each heading a version number and an inactive date (C-c ! is useful here).
 
+* Version 0.99.12.7 [2026-11-28 Sat]
+- Show the detected terminal in undefined-key alerts and add terminal,
+  renderer, curses, and platform details at the top of keybinding help.
+- Add detailed debug logging from raw key input through decoding and
+  keybinding selection to make keyboard configuration easier to diagnose.
+- Let Ctrl-H and Ctrl-Backspace delete the previous word where distinguishable,
+  while preserving ordinary Backspace deletion on Windows and for curses
+  Backspace and raw DEL input.
+- Fix coverage configuration and duplicate shared-example warnings in tests.
+
 * Version 0.99.12.6 [2026-11-27 Fri]
 - Keybindings help---and several other modal screens---don’t own a popup
   window. The fix now falls back to the normal input window for those

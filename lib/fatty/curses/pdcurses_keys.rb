@@ -140,6 +140,8 @@ module Fatty
           code = offset + relative
           [code, KeyEvent.new(**spec, raw: code)]
         end
+        # Preserve ordinary Windows Backspace even without a terminal identity.
+        events[8] = KeyEvent.new(key: :backspace, raw: 8)
         # The Windows backend encodes Shift/Ctrl/Alt F1-F12 as F13-F48.
         { shift: 12, ctrl: 24, meta: 36 }.each do |modifier, base|
           (1..12).each do |number|
