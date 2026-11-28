@@ -6,7 +6,7 @@ module Fatty
       super
       width = [screen.output_rect.cols, 83].min
       text = Markdown.render(
-        Help.keybindings(keymap, width: width),
+        Help.keybindings(keymap, width: width, environment: help_environment),
         width: [width, 80].min,
         table_widths: Help.keybinding_column_widths(width),
         table_borders: true,
@@ -35,6 +35,15 @@ module Fatty
     end
 
     private
+
+    def help_environment
+      renderer_name = case terminal.renderer
+      when Renderer::Truecolor then "truecolor"
+      when Renderer::Curses then "curses"
+      else "unknown"
+      end
+      (terminal.env || {}).merge(renderer: renderer_name, curses_version: ::Curses::VERSION)
+    end
 
     def help_role(line)
       if line == "Current keybindings"

@@ -404,7 +404,7 @@ module Fatty
       if ev.uncoded?
         alert_cmd(
           :error,
-          "Undefined key: #{ev.key} " \
+          "Undefined key: #{ev.key} (terminal: #{terminal.env&.fetch(:terminal, nil) || 'unknown'}) " \
             "(edit config in 'keydefs.yml' to name)",
           ev: ev,
         )

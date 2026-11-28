@@ -53,9 +53,11 @@ module Fatty
       File.read(path)
     end
 
-    def self.keybindings(keymap, width: 83)
+    def self.keybindings(keymap, width: 83, environment: {})
       lines = [
         "# Current keybindings",
+        "",
+        environment_summary(environment),
         "",
         "Fatty is the terminal user-interface library used by this application. " \
           "It provides command-line editing, output paging and search, and interactive prompts and menus.",
@@ -110,6 +112,22 @@ module Fatty
       action_width = (width - 12 - key_width - 11).clamp(6, 27)
       [key_width, action_width, [width - 12 - key_width - action_width, 11].max]
     end
+
+    def self.environment_summary(env)
+      terminal = env[:terminal] || "unknown"
+      version = env[:terminal_version].to_s
+      terminal = "#{terminal} (#{version})" unless version.empty?
+      lines = [
+        "Terminal: #{terminal}",
+        "TERM: #{env[:term].to_s.empty? ? '(unset)' : env[:term]}",
+        "Renderer: #{env[:renderer] || 'unknown'}",
+        "Curses: #{env[:curses_version] || 'unknown'}",
+        "Platform: #{env[:os] || 'unknown'} / #{env[:arch] || 'unknown'}",
+      ]
+      lines << "SSH: yes" if env[:ssh]
+      lines.map { |line| "- #{line}" }.join("\n")
+    end
+    private_class_method :environment_summary
 
     def self.wrap_cell(text, width)
       lines = []

@@ -2,126 +2,126 @@
 
 [![CI](https://github.com/ddoherty03/fatty/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/ddoherty03/fatty/actions/workflows/main.yml)
 
-Version: 0.99.12.6
+Version: 0.99.12.7
 
 
 # Table of Contents
 
-1.  [Introduction](#org15c0477)
-2.  [Quick Start](#org2fb2dd7)
-    1.  [Installing](#orgb81c5e8)
-    2.  [Trying it Out with the \`fatty\` Demo](#org9053320)
-        1.  [Builtin commands](#orgef5b24b)
-        2.  [Screenshots](#orgdb1ce61)
-            1.  [Command line editing](#org4914dfe)
-            2.  [Searchable Output](#org943189a)
-            3.  [Paging Markdown](#org7113e79)
-            4.  [Popup Selection](#orgb7eeacd)
-3.  [Usage](#org6b878c0)
-    1.  [Launching a Fatty Terminal](#org4f0f16b)
-        1.  [`on_accept`](#org58078e3)
-            1.  [Parameters to `on_accept`](#org081a9d1)
-            2.  [The `line` parameter to `on_accept`](#org0f8b075)
-            3.  [The callback parameter to `on_accept`](#org0079495)
-            4.  [Output ordering](#orgf0c639d)
-            5.  [Long-running callbacks and interruption](#orgf8d597d)
-            6.  [ANSI colors in output](#org54d5bed)
-        2.  [Other parameters to `Terminal.new`](#orgfc839b3)
-    2.  [The Callback API](#orgb4af91b)
-        1.  [`append(text, follow: true, role: nil)`](#orge3521fc)
-        2.  [`append_now(text, follow: true, mode: nil, role: nil)`](#org008bbfe)
-        3.  [`clear_now`](#orgc8b633c)
-        4.  [`markdown(text)`](#orge14bd2f)
-        5.  [`markdown_now(text)`](#org1a5b452)
-        6.  [`status(text, role: :info)`](#orgac061b0)
-        7.  [`good(text, replace: false, render: true)`](#orgf62fa11)
-        8.  [`info(text, replace: false, render: true)`](#org23fde07)
-        9.  [`warn(text, replace: false, render: true)`](#org7f584eb)
-        10. [`error(text, replace: false, render: true)`](#org804e04d)
-        11. [`oops(text, replace: false, render: true)`](#orgce3131c)
-        12. [`alert(text, role: :info)`](#orgfa983e9)
-        13. [`prompt(prompt, initial: "", cancel_value: nil, history_key: nil, save_history: true)`](#orgb972199)
-        14. [`check_interrupt!`](#orgccc9e2d)
-        15. [`add_progress(label:, total: nil, style: :percent, role: :info, width: 40)`](#org9164f7b)
-            1.  [Initialization `add_progress(label:, style: :percent, total: nil, role: :info, width: 40)`](#org9b63038)
-            2.  [Update `update(current: nil, indicator: nil, render: false)`](#orga6bed74)
-            3.  [Finish](#orgeb5255f)
-            4.  [Clear](#orgddaf189)
-        16. [`choose(prompt, choices:, initial_choice_idx: 0, cancel_value: nil)`](#orge541412)
-        17. [`choose_multi(prompt, choices:, cancel_value: nil)`](#org3b5cdc2)
-        18. [`confirm(prompt, yes_label: "Yes", no_label: "No", cancel_value: false)`](#orgd804ac7)
-        19. [`menu(prompt, choices:, initial_choice_idx: 0, cancel_value: nil)`](#orgb548793)
-        20. [`suspend(&block)`](#orgdb1cfdc)
-        21. [`environment`](#orgafb5dae)
-    3.  [Terminal Methods](#org49302df)
-        1.  [`Teminal#suspend(&block)`](#org2847b95)
-4.  [Default Interaction](#orgd1fc18a)
-    1.  [Parts of the Screen](#org81bcf51)
-        1.  [Input Field](#org54e8473)
-        2.  [Output Pane](#orgbc67af6)
-        3.  [Status Area](#org022ec4f)
-        4.  [Alert Area](#orge29530d)
-    2.  [Command-line Editing](#orgdbe0323)
-        1.  [Input Context](#orgf75fb22)
-            1.  [Cursor Motion](#org03e80f2)
-            2.  [Clearing](#org22a1633)
-            3.  [Undo and Redo](#org7aaa9da)
-            4.  [Deletion and Killing](#org57f62b6)
-            5.  [Yanking, Mark, and Region](#orgcd08f25)
-            6.  [Count Prefix](#org0da0dc4)
-            7.  [History Navigation](#orgc6b43bc)
-            8.  [Completion](#org9ac0865)
-            9.  [Accept or Cancel](#org5fec347)
-        2.  [Paging Context](#org631d4fc)
-        3.  [Searching Output](#org1955da8)
-            1.  [String and Regex Search](#org515f6c1)
-            2.  [Incremental Search](#org95c3d6d)
-5.  [Configuration](#org6f95ba4)
-    1.  [General Configuration `config.yml`](#org527a730)
-        1.  [`word_char_re`](#orga7437eb)
-        2.  [`esc_delay`](#orgbc44962)
-        3.  [`history`](#org98167b2)
-            1.  [`file`](#orgbb482e5)
-            2.  [`max`](#orgf0bf225)
-        4.  [`theme`](#org418fc0e)
-        5.  [`truecolor`](#org64a8fae)
-        6.  [`log`](#orga395022)
-            1.  [`file`](#orgaccae98)
-            2.  [`level`](#org7393b5b)
-            3.  [`tags`](#org9f2527d)
-    2.  [Key code definitions `keydefs.yml`](#orgca2818e)
-    3.  [Key bindings  `keybindings.yml`](#org237063c)
-        1.  [Key Names](#orgbae3eeb)
-            1.  [Printable Keys](#orgf8dac7c)
-            2.  [Curses and Fatty Named Keys](#orgd9c441a)
-            3.  [Possibly Invisible Keys](#org2bda549)
-            4.  [Unnamed but Recognized Keys](#org4f3759a)
-        2.  [Mouse Events](#org9cddd93)
-        3.  [Modifiers](#org46a0d38)
-        4.  [Contexts](#orga4b4c40)
-        5.  [Actions](#orga9fd42d)
-            1.  [Input buffer actions](#org9661d90)
-            2.  [Input field actions](#org2c1d151)
-            3.  [Shell session actions](#orgdab317e)
-            4.  [Pager actions](#org79f8625)
-            5.  [Pager search actions](#org781ce4c)
-            6.  [Popup actions](#orgad5cec2)
-            7.  [Prompt popup actions](#orgf23b2b8)
-            8.  [Utility Actions](#orgae819a8)
-    4.  [Themes `themes/`](#org59eb5c3)
-        1.  [Distributed Themes](#org4005bd7)
-        2.  [Custom Themes](#org3ac59e9)
-            1.  [Theme Name](#org5ee688b)
-            2.  [Inheritance from Another Theme](#org630eba6)
-            3.  [Inheritance within a Theme](#org70a1774)
-            4.  [Theme Roles](#org8618ea1)
-            5.  [Role Colors and Attributes and Frame Style](#org004fbd0)
-        3.  [The `themer` helper](#org83394c1)
-6.  [Windows differences](#org53b18ca)
-    1.  [Curses dependency](#orgd6e15b8)
+1.  [Introduction](#org7590c73)
+2.  [Quick Start](#orgf30a782)
+    1.  [Installing](#org523864a)
+    2.  [Trying it Out with the \`fatty\` Demo](#org43473c4)
+        1.  [Builtin commands](#org2958768)
+        2.  [Screenshots](#org86cbe12)
+            1.  [Command line editing](#org9fe15c1)
+            2.  [Searchable Output](#orgb4b7e1d)
+            3.  [Paging Markdown](#orgb1499f8)
+            4.  [Popup Selection](#org31eea7b)
+3.  [Usage](#orgdb33e58)
+    1.  [Launching a Fatty Terminal](#org5155b55)
+        1.  [`on_accept`](#org331f0bd)
+            1.  [Parameters to `on_accept`](#orgbc5fbcf)
+            2.  [The `line` parameter to `on_accept`](#org6362038)
+            3.  [The callback parameter to `on_accept`](#orgcf67c6c)
+            4.  [Output ordering](#orgf0e55b1)
+            5.  [Long-running callbacks and interruption](#orga4a5f9e)
+            6.  [ANSI colors in output](#orgca825f9)
+        2.  [Other parameters to `Terminal.new`](#org00659ec)
+    2.  [The Callback API](#orgdba39e3)
+        1.  [`append(text, follow: true, role: nil)`](#org3216b71)
+        2.  [`append_now(text, follow: true, mode: nil, role: nil)`](#orga4dcd80)
+        3.  [`clear_now`](#orgc8009a5)
+        4.  [`markdown(text)`](#orge141678)
+        5.  [`markdown_now(text)`](#org521b0f9)
+        6.  [`status(text, role: :info)`](#org2598e47)
+        7.  [`good(text, replace: false, render: true)`](#org87633e8)
+        8.  [`info(text, replace: false, render: true)`](#org75a3a08)
+        9.  [`warn(text, replace: false, render: true)`](#org3ce0eac)
+        10. [`error(text, replace: false, render: true)`](#org88ab62a)
+        11. [`oops(text, replace: false, render: true)`](#orge52c6ac)
+        12. [`alert(text, role: :info)`](#orge4a5156)
+        13. [`prompt(prompt, initial: "", cancel_value: nil, history_key: nil, save_history: true)`](#orgac9be70)
+        14. [`check_interrupt!`](#orge6b854d)
+        15. [`add_progress(label:, total: nil, style: :percent, role: :info, width: 40)`](#orgd2f9aee)
+            1.  [Initialization `add_progress(label:, style: :percent, total: nil, role: :info, width: 40)`](#org1084f49)
+            2.  [Update `update(current: nil, indicator: nil, render: false)`](#orgcf5cb4b)
+            3.  [Finish](#orge24b978)
+            4.  [Clear](#orgfbc1710)
+        16. [`choose(prompt, choices:, initial_choice_idx: 0, cancel_value: nil)`](#orgc397441)
+        17. [`choose_multi(prompt, choices:, cancel_value: nil)`](#org1612e00)
+        18. [`confirm(prompt, yes_label: "Yes", no_label: "No", cancel_value: false)`](#orga4040f2)
+        19. [`menu(prompt, choices:, initial_choice_idx: 0, cancel_value: nil)`](#org0bbc856)
+        20. [`suspend(&block)`](#orgab26a1e)
+        21. [`environment`](#org2879556)
+    3.  [Terminal Methods](#org95e815e)
+        1.  [`Teminal#suspend(&block)`](#org2bd5f3d)
+4.  [Default Interaction](#org16747e8)
+    1.  [Parts of the Screen](#org91a5caa)
+        1.  [Input Field](#org336613b)
+        2.  [Output Pane](#orgae61502)
+        3.  [Status Area](#org1da590d)
+        4.  [Alert Area](#orgb62044f)
+    2.  [Command-line Editing](#org5888c52)
+        1.  [Input Context](#org6ff3035)
+            1.  [Cursor Motion](#org9be8e67)
+            2.  [Clearing](#orge01ebf2)
+            3.  [Undo and Redo](#orgc4b278b)
+            4.  [Deletion and Killing](#org8d10716)
+            5.  [Yanking, Mark, and Region](#orgdfd49f2)
+            6.  [Count Prefix](#orgaa629ca)
+            7.  [History Navigation](#org4815b11)
+            8.  [Completion](#org08a3874)
+            9.  [Accept or Cancel](#org1e303b3)
+        2.  [Paging Context](#org6bf487e)
+        3.  [Searching Output](#org4641b27)
+            1.  [String and Regex Search](#org68d092d)
+            2.  [Incremental Search](#org4242ff7)
+5.  [Configuration](#org7f7d5e9)
+    1.  [General Configuration `config.yml`](#orgcc73df9)
+        1.  [`word_char_re`](#org3149856)
+        2.  [`esc_delay`](#org4819603)
+        3.  [`history`](#org8dee012)
+            1.  [`file`](#org5ac87e5)
+            2.  [`max`](#org49e890a)
+        4.  [`theme`](#orgbabb736)
+        5.  [`truecolor`](#orgeebad12)
+        6.  [`log`](#orgd2a35b6)
+            1.  [`file`](#org33cb425)
+            2.  [`level`](#org6e878d1)
+            3.  [`tags`](#orgdda175c)
+    2.  [Key code definitions `keydefs.yml`](#orgbb032d1)
+    3.  [Key bindings  `keybindings.yml`](#org51a1621)
+        1.  [Key Names](#org56e0d48)
+            1.  [Printable Keys](#org6416b47)
+            2.  [Curses and Fatty Named Keys](#orgca63aa6)
+            3.  [Possibly Invisible Keys](#org55ebefc)
+            4.  [Unnamed but Recognized Keys](#orge6f2fc2)
+        2.  [Mouse Events](#org7d81ce3)
+        3.  [Modifiers](#orgbe0a9d8)
+        4.  [Contexts](#org28ecdad)
+        5.  [Actions](#org6c32a65)
+            1.  [Input buffer actions](#org0342995)
+            2.  [Input field actions](#orgfd2ef0c)
+            3.  [Shell session actions](#orgc3440f7)
+            4.  [Pager actions](#org8899a5f)
+            5.  [Pager search actions](#orgd0a60f0)
+            6.  [Popup actions](#orgb64d9ff)
+            7.  [Prompt popup actions](#org7bc8f58)
+            8.  [Utility Actions](#orgfa6c8ba)
+    4.  [Themes `themes/`](#orgd13f4ef)
+        1.  [Distributed Themes](#orgc7b4138)
+        2.  [Custom Themes](#org0d803df)
+            1.  [Theme Name](#org9cc98ee)
+            2.  [Inheritance from Another Theme](#orgae815e1)
+            3.  [Inheritance within a Theme](#orgb95a71c)
+            4.  [Theme Roles](#org99af465)
+            5.  [Role Colors and Attributes and Frame Style](#orgfb8142d)
+        3.  [The `themer` helper](#org316e858)
+6.  [Windows differences](#org87266ea)
+    1.  [Curses dependency](#org6c40ed4)
 
 
-<a id="org15c0477"></a>
+<a id="org7590c73"></a>
 
 # Introduction
 
@@ -149,12 +149,12 @@ In other words, fatty allows you to write a terminal-based REPL of your choosing
 `Fatty` is *not* a terminal emulator but runs on top of one.
 
 
-<a id="org2fb2dd7"></a>
+<a id="orgf30a782"></a>
 
 # Quick Start
 
 
-<a id="orgb81c5e8"></a>
+<a id="org523864a"></a>
 
 ## Installing
 
@@ -165,7 +165,7 @@ $ gem install fatty
 ```
 
 
-<a id="org9053320"></a>
+<a id="org43473c4"></a>
 
 ## Trying it Out with the \`fatty\` Demo
 
@@ -174,7 +174,7 @@ Once installed, you can try out `fatty` with the included program called `fatty`
 Once inside `fatty` you will be prompted with a prompt that names your current directory. Type `help` to get a summary of the builtin commands available to you. If you type anything other than a builtin command, `fatty` attempts to run it as a shell command and displays the output.
 
 
-<a id="orgef5b24b"></a>
+<a id="org2958768"></a>
 
 ### Builtin commands
 
@@ -208,12 +208,12 @@ Here are the commands builtin to `fatty`
 | colors                      | Display ANSI, 256-color, and X11 color diagnostics                      |
 
 
-<a id="orgdb1ce61"></a>
+<a id="org86cbe12"></a>
 
 ### Screenshots
 
 
-<a id="org4914dfe"></a>
+<a id="org9fe15c1"></a>
 
 #### Command line editing
 
@@ -222,7 +222,7 @@ Here is the command line, mid-edit showing a region selected and, in dim text to
 ![img](images/input_editing.png "Input editing showing region and predictive completion.")
 
 
-<a id="org943189a"></a>
+<a id="orgb4b7e1d"></a>
 
 #### Searchable Output
 
@@ -231,7 +231,7 @@ While paging output, you can search for words, as here the user searches for the
 ![img](images/search_output.png "Searching for instances of `tty` in the output.")
 
 
-<a id="org7113e79"></a>
+<a id="orgb1499f8"></a>
 
 #### Paging Markdown
 
@@ -240,7 +240,7 @@ The `fatty` demo running the `markdown` command and paging the output. It shows 
 ![img](images/page_markdown.png "Running the `fatty` demo `markdown` command.")
 
 
-<a id="orgb7eeacd"></a>
+<a id="org31eea7b"></a>
 
 #### Popup Selection
 
@@ -249,17 +249,17 @@ One of the many "widgets" available through `fatty` is the ability to present th
 ![img](images/choose_popup.png "Running the `fatty` demo `choose` command.")
 
 
-<a id="org6b878c0"></a>
+<a id="orgdb33e58"></a>
 
 # Usage
 
 
-<a id="org4f0f16b"></a>
+<a id="org5155b55"></a>
 
 ## Launching a Fatty Terminal
 
 
-<a id="org58078e3"></a>
+<a id="org331f0bd"></a>
 
 ### `on_accept`
 
@@ -292,14 +292,14 @@ When a `fatty` application runs, `fatty` installs a few files if they do not exi
     -   `themes`, a directory of pre-defined theme definitions that you can choose from and add to by adding your own themes.
 
 
-<a id="org081a9d1"></a>
+<a id="orgbc5fbcf"></a>
 
 #### Parameters to `on_accept`
 
 The `on_accept` proc passed to an instance of `Fatty::Terminal` can take one or two parameters: (1) `line`, the edited line as it exists when the user types `RETURN` and (2) an optional callback parameter that you can use to access the facilities of `fatty`.
 
 
-<a id="org0f8b075"></a>
+<a id="org6362038"></a>
 
 #### The `line` parameter to `on_accept`
 
@@ -340,7 +340,7 @@ Fatty::Terminal.new(
 ```
 
 
-<a id="org0079495"></a>
+<a id="orgcf67c6c"></a>
 
 #### The callback parameter to `on_accept`
 
@@ -365,7 +365,7 @@ Fatty::Terminal.new(
 The callback parameter responds to several methods that allow your application to interact with the user. They are documented below.
 
 
-<a id="orgf0c639d"></a>
+<a id="orgf0e55b1"></a>
 
 #### Output ordering
 
@@ -390,7 +390,7 @@ Calls to `append_now` and `markdown_now` are different. They append text and imm
 At the end of the callback, `Fatty` finishes the command and updates the pager state. Output produced with `append_now` or `markdown_now` may therefore appear during the callback, while output from `append`, `markdown`, and the callback's return value appears after the callback returns.
 
 
-<a id="orgf8d597d"></a>
+<a id="orga4a5f9e"></a>
 
 #### Long-running callbacks and interruption
 
@@ -429,14 +429,14 @@ end
 ```
 
 
-<a id="org54d5bed"></a>
+<a id="orgca825f9"></a>
 
 #### ANSI colors in output
 
 Text passed to `append`, `append_now`, `status`, and `alert` may contain ANSI SGR color/style sequences. Fatty interprets those sequences relative to the current theme role, so an ANSI reset returns to the active Fatty role rather than to the terminal's physical default colors. `fatty` includes the nice [`Rainbow` gem](https://github.com/ku1ik/rainbow) for colorizing text as a convenience.
 
 
-<a id="orgfc839b3"></a>
+<a id="org00659ec"></a>
 
 ### Other parameters to `Terminal.new`
 
@@ -463,14 +463,14 @@ Fatty::Terminal.new(
 With that setup, commands entered in `~/src/byr` are favored when the terminal is again in `~/src/byr`, while commands entered elsewhere remain available as fallback history.
 
 
-<a id="orgb4af91b"></a>
+<a id="orgdba39e3"></a>
 
 ## The Callback API
 
 Here are the details on the messages that you can send to the callback parameter to the `on_accept` proc.
 
 
-<a id="orge3521fc"></a>
+<a id="org3216b71"></a>
 
 ### `append(text, follow: true, role: nil)`
 
@@ -479,7 +479,7 @@ Add the given text to the output pane. After a full page of output is produced, 
 You can specify a "role" of `:good`, `:info`, `:warn`, or `:error` to color the output according to the current theme's coloring scheme for those roles. Those role names can be symbols or strings.
 
 
-<a id="org008bbfe"></a>
+<a id="orga4dcd80"></a>
 
 ### `append_now(text, follow: true, mode: nil, role: nil)`
 
@@ -490,14 +490,14 @@ Setting the mode to `:scrolling` or `:paging` determines whether the output is s
 You can specify a "role" of `:good`, `:info`, `:warn`, or `:error` to color the output according to the current theme's coloring scheme for those roles. Those role names can be symbols or strings.
 
 
-<a id="orgc8b633c"></a>
+<a id="orgc8009a5"></a>
 
 ### `clear_now`
 
 Clear the callback's output pane and redraw immediately. Use this before displaying a fresh report or starting the next step of a guided workflow. This affects output already displayed; queued `append` commands remain queued, just as they do when calling `append_now`.
 
 
-<a id="orge14bd2f"></a>
+<a id="orge141678"></a>
 
 ### `markdown(text)`
 
@@ -517,14 +517,14 @@ and this should appear on the next line.
 ```
 
 
-<a id="org1a5b452"></a>
+<a id="org521b0f9"></a>
 
 ### `markdown_now(text)`
 
 Render Markdown using the current theme, then call `append_now` to display it immediately. Like `markdown`, this returns `nil`. Previously queued output remains queued. Use this when Markdown should be visible before a prompt or while a callback is still running.
 
 
-<a id="orgac061b0"></a>
+<a id="org2598e47"></a>
 
 ### `status(text, role: :info)`
 
@@ -536,49 +536,49 @@ Display the text in the "status" area, the lines immediately above the input fie
 -   **:error:** colored something to suggest danger, usually some tone of red.
 
 
-<a id="orgf62fa11"></a>
+<a id="org87633e8"></a>
 
 ### `good(text, replace: false, render: true)`
 
 Display the text in the status area with the role :good.
 
 
-<a id="org23fde07"></a>
+<a id="org75a3a08"></a>
 
 ### `info(text, replace: false, render: true)`
 
 Display the text in the status area with the role :info.
 
 
-<a id="org7f584eb"></a>
+<a id="org3ce0eac"></a>
 
 ### `warn(text, replace: false, render: true)`
 
 Display the text in the status area with the role :warn.
 
 
-<a id="org804e04d"></a>
+<a id="org88ab62a"></a>
 
 ### `error(text, replace: false, render: true)`
 
 Display the text in the status area with the role :error.
 
 
-<a id="orgce3131c"></a>
+<a id="orge52c6ac"></a>
 
 ### `oops(text, replace: false, render: true)`
 
 An alias for `error(text)`
 
 
-<a id="orgfa983e9"></a>
+<a id="orge4a5156"></a>
 
 ### `alert(text, role: :info)`
 
 Display the text in the one-line alert panel just below the input field. In the alert panel, the role only controls the foreground color, not the background.
 
 
-<a id="orgb972199"></a>
+<a id="orgac9be70"></a>
 
 ### `prompt(prompt, initial: "", cancel_value: nil, history_key: nil, save_history: true)`
 
@@ -608,7 +608,7 @@ The `prompt` input has its own history facility separate from the history in the
 `prompt` returns whatever the user typed and returns `nil` if the user cancels with C-c or C-g unless you specify an alternative `cancel_value`.
 
 
-<a id="orgccc9e2d"></a>
+<a id="orge6b854d"></a>
 
 ### `check_interrupt!`
 
@@ -619,7 +619,7 @@ The polling is throttled, so `check_interrupt!` may be called frequently. It sho
 Fatty catches `Fatty::Interrupt` at the callback boundary, finishes the current command, restores the terminal state, and resumes the normal input loop.
 
 
-<a id="org9164f7b"></a>
+<a id="orgd2f9aee"></a>
 
 ### `add_progress(label:, total: nil, style: :percent, role: :info, width: 40)`
 
@@ -635,7 +635,7 @@ Display a progress widget in the status area to show the user that the system is
 -   **:trail:** display an "indicator" on each call of `update(indicator: <string>)`
 
 
-<a id="org9b63038"></a>
+<a id="org1084f49"></a>
 
 #### Initialization `add_progress(label:, style: :percent, total: nil, role: :info, width: 40)`
 
@@ -646,7 +646,7 @@ Display a progress widget in the status area to show the user that the system is
 -   **`width`:** The number of characters for the full widget display: it is only relevant for the bar styles and the trail style; otherwise it is ignored.
 
 
-<a id="orga6bed74"></a>
+<a id="orgcf5cb4b"></a>
 
 #### Update `update(current: nil, indicator: nil, render: false)`
 
@@ -752,21 +752,21 @@ Fatty::Terminal.new(
 ```
 
 
-<a id="orgeb5255f"></a>
+<a id="orge24b978"></a>
 
 #### Finish
 
 As the prior examples illustrate, you can issue an ending message at the end of the process by calling `#finish` on the Progress object.
 
 
-<a id="orgddaf189"></a>
+<a id="orgfbc1710"></a>
 
 #### Clear
 
 And, if you have occasion, you can clear the Progress by calling `#clear` on the Progress object.
 
 
-<a id="orge541412"></a>
+<a id="orgc397441"></a>
 
 ### `choose(prompt, choices:, initial_choice_idx: 0, cancel_value: nil)`
 
@@ -832,7 +832,7 @@ Fatty::Terminal.new(
 ```
 
 
-<a id="org3b5cdc2"></a>
+<a id="org1612e00"></a>
 
 ### `choose_multi(prompt, choices:, cancel_value: nil)`
 
@@ -850,7 +850,7 @@ Present a set of `choices:`, which can either be
 The `prompt` String (by default "Choose Many") can guide the user about the purpose of the choices.
 
 
-<a id="orgd804ac7"></a>
+<a id="orga4040f2"></a>
 
 ### `confirm(prompt, yes_label: "Yes", no_label: "No", cancel_value: false)`
 
@@ -861,7 +861,7 @@ Present the user with a simple Yes/No choice using your choice of ways to expres
 `confirm` will return `false` on cancellation with C-c or C-g unless you provide an alternative `cancel_value:`, in which case it returns that.
 
 
-<a id="orgb548793"></a>
+<a id="org0bbc856"></a>
 
 ### `menu(prompt, choices:, initial_choice_idx: 0, cancel_value: nil)`
 
@@ -908,7 +908,7 @@ If you want to set one of the choices as the initial choice, set `initial_choice
 If you want a value associated with the user's cancellation of the chooser with C-c or C-g, set `cancel_value:` to that value.
 
 
-<a id="orgdb1cfdc"></a>
+<a id="orgab26a1e"></a>
 
 ### `suspend(&block)`
 
@@ -925,7 +925,7 @@ end
 The value of the block is returned by `suspend`. Terminal state is restored even if the block exits by raising an exception.
 
 
-<a id="orgafb5dae"></a>
+<a id="org2879556"></a>
 
 ### `environment`
 
@@ -962,57 +962,57 @@ The environment report also includes a nested `:curses` hash:
 | `:can_change_color` | Whether curses can redefine color values             |
 
 
-<a id="org49302df"></a>
+<a id="org95e815e"></a>
 
 ## Terminal Methods
 
 
-<a id="org2847b95"></a>
+<a id="org2bd5f3d"></a>
 
 ### `Teminal#suspend(&block)`
 
 Return control to the launching terminal, execute the given block, and return.
 
 
-<a id="orgd1fc18a"></a>
+<a id="org16747e8"></a>
 
 # Default Interaction
 
 
-<a id="org81bcf51"></a>
+<a id="org91a5caa"></a>
 
 ## Parts of the Screen
 
 
-<a id="org54e8473"></a>
+<a id="org336613b"></a>
 
 ### Input Field
 
 Just above the bottom of the screen where all the action takes place: it is a line for editing the input. It displays a prompt followed by an area in which you build the command line using `fatty's` editing facilities.
 
 
-<a id="orgbc67af6"></a>
+<a id="orgae61502"></a>
 
 ### Output Pane
 
 Most of the top part of the screen is reserved for displaying whatever output is sent to it with the `on_accept` callback to the `Terminal`. It can render colored ANSI-encoded strings and will page long output so you can view it a page at a time and even search the output.
 
 
-<a id="org022ec4f"></a>
+<a id="org1da590d"></a>
 
 ### Status Area
 
 The one to four lines just above the Input Field that displays output to the user that is out of band for the Output Pane. Brief messages of confirmation, warning, or error can be displayed there so as to get the user's immediate attention. Progress bars also render there where their visibility is made prominent.
 
 
-<a id="orge29530d"></a>
+<a id="orgb62044f"></a>
 
 ### Alert Area
 
 Alerts are short-lived, non-scrolling messages shown below the input field. They are intended for user-visible conditions that require attention. `Fatty` uses this area to warn the user of unrecognized key codes and of unbound key presses.
 
 
-<a id="orgdbe0323"></a>
+<a id="org5888c52"></a>
 
 ## Command-line Editing
 
@@ -1021,14 +1021,14 @@ Press `M-?` (Alt-?, or Escape followed by ?) to browse the current keybindings, 
 `fatty` aims to have a full-featured command-line editor for editing a single line of text that is sent to the `on_accept` proc for the `Terminal`. The default keybindings are based on Emacs keybindings, but they are fully customizable. Implementing `vim`-like keybindings is not currently possible because `fatty` has no notion of editing "modes" as would be required for any kind of a modal editor&mdash;at least not yet. Maybe some day.
 
 
-<a id="orgf75fb22"></a>
+<a id="org6ff3035"></a>
 
 ### Input Context
 
 When editing the input line or text input for widgets like the \`prompt\`, \`fatty\` provides emacs-like editing keybindings by default. Many of these commands can take a count prefix argument to repeat the command count times. For example, \`M-8 M-0 #\` will insert 80 '#' characters at the cursor.
 
 
-<a id="org03e80f2"></a>
+<a id="org9be8e67"></a>
 
 #### Cursor Motion
 
@@ -1052,7 +1052,7 @@ When editing the input line or text input for widgets like the \`prompt\`, \`fat
 | C-:left  | move cursor left one word         |
 
 
-<a id="org22a1633"></a>
+<a id="orge01ebf2"></a>
 
 #### Clearing
 
@@ -1063,7 +1063,7 @@ This is one action that does not affect the input buffer but the output pane. It
 | C-l | clear the output pane |
 
 
-<a id="org7aaa9da"></a>
+<a id="orgc4b278b"></a>
 
 #### Undo and Redo
 
@@ -1077,7 +1077,7 @@ This is one action that does not affect the input buffer but the output pane. It
 | M-/   | redo        |
 
 
-<a id="org57f62b6"></a>
+<a id="org8d10716"></a>
 
 #### Deletion and Killing
 
@@ -1097,7 +1097,7 @@ When the region is active, destructive editing commands kill the region rather t
 | M-t        | transpose words                |
 
 
-<a id="orgcd08f25"></a>
+<a id="orgdfd49f2"></a>
 
 #### Yanking, Mark, and Region
 
@@ -1125,7 +1125,7 @@ Notice that commands that normally delete characters or words, kill the region i
 | M-w        | copy the region                                   |
 
 
-<a id="org0da0dc4"></a>
+<a id="orgaa629ca"></a>
 
 #### Count Prefix
 
@@ -1141,7 +1141,7 @@ Fatty follows the emacs convention of making `C-u` multiply the count prefix by 
 | M-<digit> | accumulate a count argument                        |
 
 
-<a id="orgc6b43bc"></a>
+<a id="org4815b11"></a>
 
 #### History Navigation
 
@@ -1164,7 +1164,7 @@ You can navigate history items with the `up` and `down` keys as you would expect
 | C-r   | search the history in a popup                |
 
 
-<a id="org9ac0865"></a>
+<a id="org08a3874"></a>
 
 #### Completion
 
@@ -1210,7 +1210,7 @@ You can navigate history items with the `up` and `down` keys as you would expect
     Just as with command line completion, you can invoke a popup of completions with `M-TAB` and a popup of possible file names will appear within which you may filter the candidates down by narrowing. Unlike other forms of completion, the file name completion popup allows you to fill out the path by navigating directories within the popup by hitting `TAB` or `right` to descend into a sub-directory or `S-TAB` or `left` to ascend to the parent directory. The popup title shows the path so far.
 
 
-<a id="org5fec347"></a>
+<a id="org1e303b3"></a>
 
 #### Accept or Cancel
 
@@ -1226,7 +1226,7 @@ You can end a `fatty` session with `C-c` at the command line, or (only if the bu
 | C-d      | quit \`fatty\` only if the input line is empty         |
 
 
-<a id="org631d4fc"></a>
+<a id="org6bf487e"></a>
 
 ### Paging Context
 
@@ -1283,7 +1283,7 @@ You can add line numbers to the display while paging by using the `=` key.
 You can also "narrow" the output with `<`, which will prompt you for one or more terms to match. The output will then show only lines that match all the terms typed. To return to the full output, "widen" with `>`.
 
 
-<a id="org1955da8"></a>
+<a id="org4641b27"></a>
 
 ### Searching Output
 
@@ -1292,21 +1292,21 @@ While paging, you can initiate a search of the output as indicated in the above 
 After a search session has ended, `fatty` returns to paging but remembers the last search term and allows navigation among them with `n` and `N`: `n` searches in the direction of the last search and `N` searches in the opposite direction. Notice that the current search term and direction are added to the paging bar after the information on your location within the output.
 
 
-<a id="org515f6c1"></a>
+<a id="org68d092d"></a>
 
 #### String and Regex Search
 
 `/` and `?` prompt for a fixed string and search forward or backward. `C-M-s` (or `C-/`) and `C-M-r` (or `C-?`) perform the corresponding regular-expression searches. Accepting the search leaves the selected match active for later navigation with `n` and `N`.
 
 
-<a id="org95c3d6d"></a>
+<a id="org4242ff7"></a>
 
 #### Incremental Search
 
 `C-s` and `C-r` begin forward or backward incremental search. The output moves to matching text as the search term is edited. Accepting commits the match; canceling restores the output position from before the search began.
 
 
-<a id="org6f95ba4"></a>
+<a id="org7f7d5e9"></a>
 
 # Configuration
 
@@ -1324,7 +1324,7 @@ The default user-specific configuration directory follows `XDG_CONFIG_HOME` if i
 In addition to the user-specific configuration, fatty will read app-specific configuration files from `~/.config/fatty/apps/<app_name>` if `Terminal` was given an `app_name` parameter. It will use a different directory of your choosing if `Terminal` was given an `app_config_dir` directory name.
 
 
-<a id="org527a730"></a>
+<a id="orgcc73df9"></a>
 
 ## General Configuration `config.yml`
 
@@ -1347,7 +1347,7 @@ truecolor: auto
 ```
 
 
-<a id="orga7437eb"></a>
+<a id="org3149856"></a>
 
 ### `word_char_re`
 
@@ -1370,7 +1370,7 @@ word_char_re: "[[:alnum:]_.:-]"
 ```
 
 
-<a id="orgbc44962"></a>
+<a id="org4819603"></a>
 
 ### `esc_delay`
 
@@ -1381,26 +1381,26 @@ esc_delay: 0
 ```
 
 
-<a id="org98167b2"></a>
+<a id="org8dee012"></a>
 
 ### `history`
 
 
-<a id="orgbb482e5"></a>
+<a id="org5ac87e5"></a>
 
 #### `file`
 
 The path to the history file to use, by default `~/.fatty_history`
 
 
-<a id="orgf0bf225"></a>
+<a id="org49e890a"></a>
 
 #### `max`
 
 The maximum number of lines of history retained, by default 10,000.
 
 
-<a id="org418fc0e"></a>
+<a id="orgbabb736"></a>
 
 ### `theme`
 
@@ -1411,7 +1411,7 @@ theme: nordic
 ```
 
 
-<a id="org64a8fae"></a>
+<a id="orgeebad12"></a>
 
 ### `truecolor`
 
@@ -1422,7 +1422,7 @@ truecolor: auto
 ```
 
 
-<a id="orga395022"></a>
+<a id="orgd2a35b6"></a>
 
 ### `log`
 
@@ -1444,14 +1444,14 @@ tags:
 ```
 
 
-<a id="orgaccae98"></a>
+<a id="org33cb425"></a>
 
 #### `file`
 
 The path to the log file to use.
 
 
-<a id="org7393b5b"></a>
+<a id="org6e878d1"></a>
 
 #### `level`
 
@@ -1463,7 +1463,7 @@ Can be one of the following
 -   **`debug`:** detailed messages to assist debugging `fatty` plus all of the above.
 
 
-<a id="org9f2527d"></a>
+<a id="orgdda175c"></a>
 
 #### `tags`
 
@@ -1481,7 +1481,7 @@ tags:
 ```
 
 
-<a id="orgca2818e"></a>
+<a id="orgbb032d1"></a>
 
 ## Key code definitions `keydefs.yml`
 
@@ -1643,7 +1643,7 @@ konsole:
 After installing that keydefs, I find that the PageDown variants are all recognized by name and modifiers (except for the strange failure of `terminator` to recognize `C-PageDown`!).
 
 
-<a id="org237063c"></a>
+<a id="org51a1621"></a>
 
 ## Key bindings  `keybindings.yml`
 
@@ -1670,7 +1670,7 @@ A keybinding names a key chord, the context in which it applies, and the Fatty a
 ```
 
 
-<a id="orgbae3eeb"></a>
+<a id="org56e0d48"></a>
 
 ### Key Names
 
@@ -1684,7 +1684,7 @@ A keybinding uses the unmodified key name under the `key` field:
 ```
 
 
-<a id="orgf8dac7c"></a>
+<a id="org6416b47"></a>
 
 #### Printable Keys
 
@@ -1700,7 +1700,7 @@ Most printable keys can be written as the character itself. Quote keys that YAML
 ```
 
 
-<a id="orgd9c441a"></a>
+<a id="orgca63aa6"></a>
 
 #### Curses and Fatty Named Keys
 
@@ -1725,7 +1725,7 @@ Some terminals can report application-keypad sequences such as `keypad_divide`, 
 -   `space`
 
 
-<a id="org2bda549"></a>
+<a id="org55ebefc"></a>
 
 #### Possibly Invisible Keys
 
@@ -1734,7 +1734,7 @@ Some physical keys may never reach Fatty at all. They may be handled by the keyb
 Use `keytest` to check. If Fatty sees a key as a raw numeric code, you can name it in `keydefs.yml` and bind it. If `keytest` shows nothing, the key is being intercepted before Fatty receives it.
 
 
-<a id="org4f3759a"></a>
+<a id="orge6f2fc2"></a>
 
 #### Unnamed but Recognized Keys
 
@@ -1759,7 +1759,7 @@ Then bind it in `keybindings.yml`:
 Fatty does not require custom key names to come from a fixed registry. A custom name only needs to be used consistently between `keydefs.yml` and `keybindings.yml`.
 
 
-<a id="org9cddd93"></a>
+<a id="org7d81ce3"></a>
 
 ### Mouse Events
 
@@ -1794,7 +1794,7 @@ scroll_down
 ```
 
 
-<a id="org46a0d38"></a>
+<a id="orgbe0a9d8"></a>
 
 ### Modifiers
 
@@ -1807,7 +1807,7 @@ shift: true
 ```
 
 
-<a id="orga4b4c40"></a>
+<a id="org28ecdad"></a>
 
 ### Contexts
 
@@ -1841,7 +1841,7 @@ The available contexts are:
 The \`:terminal\` context is the lowest-priority fallback context for terminal-wide commands. It is where Fatty puts bindings that are not specific to text editing, paging, search, or popup selection, such as theme selection, key testing, and quitting. Because \`:terminal\` is searched last, any more specific context can override a terminal-wide binding.
 
 
-<a id="orga9fd42d"></a>
+<a id="org6c32a65"></a>
 
 ### Actions
 
@@ -1869,7 +1869,7 @@ Most movement, deletion, history, completion, paging, and popup-navigation actio
 Use \`keytest\` to check what action is currently bound to a key. If a key is bound, \`keytest\` reports the matching context, action name, arguments, and the object that handles the action.
 
 
-<a id="org9661d90"></a>
+<a id="org0342995"></a>
 
 #### Input buffer actions
 
@@ -1912,7 +1912,7 @@ Terminology notes:
 | yank\_pop              | Yes    | Copy next kill ring item and replace prior |
 
 
-<a id="org2c1d151"></a>
+<a id="orgfd2ef0c"></a>
 
 #### Input field actions
 
@@ -1925,7 +1925,7 @@ Input field actions operate on an editable input field. An input field occurs at
 | history\_next | No     | Insert the next relevant history item in the input field  |
 
 
-<a id="orgdab317e"></a>
+<a id="orgc3440f7"></a>
 
 #### Shell session actions
 
@@ -1946,7 +1946,7 @@ Shell session actions operate at the session level around the main command input
 | universal\_argument  | No     | Set the numeric argument to 4 or multiply the current one by 4   |
 
 
-<a id="org79f8625"></a>
+<a id="org8899a5f"></a>
 
 #### Pager actions
 
@@ -1968,7 +1968,7 @@ Pager actions navigate output when the output area is in paging mode. They move 
 | quit\_paging          | No     | Quit paging and return control to the input line |
 
 
-<a id="org781ce4c"></a>
+<a id="orgd0a60f0"></a>
 
 #### Pager search actions
 
@@ -1997,7 +1997,7 @@ While the search session is active, accepting commits the current match and canc
 | isearch\_cancel                | No     | Cancel the active incremental search and restore its starting point |
 
 
-<a id="orgad5cec2"></a>
+<a id="orgb64d9ff"></a>
 
 #### Popup actions
 
@@ -2017,7 +2017,7 @@ Popup actions control selection and narrowing popups such as choose, menu, compl
 | popup\_toggle\_selected | No     | In multi-select, toggle the selection of the current item |
 
 
-<a id="orgf23b2b8"></a>
+<a id="org7bc8f58"></a>
 
 #### Prompt popup actions
 
@@ -2030,7 +2030,7 @@ Prompt popup actions control prompt dialogs that collect a string from the user.
 | prompt\_cancel\_if\_empty | No     | Cancel only if the input buffer is empty             |
 
 
-<a id="orgae819a8"></a>
+<a id="orgfa6c8ba"></a>
 
 #### Utility Actions
 
@@ -2045,12 +2045,12 @@ Some actions exist to support `Fatty`'s own input machinery and are not normally
 | paste        | str  | No     | Insert pasted text at point        |
 
 
-<a id="org59eb5c3"></a>
+<a id="orgd13f4ef"></a>
 
 ## Themes `themes/`
 
 
-<a id="org4005bd7"></a>
+<a id="orgc7b4138"></a>
 
 ### Distributed Themes
 
@@ -2086,12 +2086,12 @@ Here are the builtin themes:
 | wordperfect       | Nostalgic nod to the good old word processor       |
 
 
-<a id="org3ac59e9"></a>
+<a id="org0d803df"></a>
 
 ### Custom Themes
 
 
-<a id="org5ee688b"></a>
+<a id="org9cc98ee"></a>
 
 #### Theme Name
 
@@ -2102,7 +2102,7 @@ name: nordic
 ```
 
 
-<a id="org630eba6"></a>
+<a id="orgae815e1"></a>
 
 #### Inheritance from Another Theme
 
@@ -2119,7 +2119,7 @@ fg: "#eeeeee"
 This means that all the theme setting from the `nordic` theme apply except to the extent changed by the rest of the `my_nordic` theme file.
 
 
-<a id="org70a1774"></a>
+<a id="orgb95a71c"></a>
 
 #### Inheritance within a Theme
 
@@ -2139,7 +2139,7 @@ output:
 This means that the input field will have the same coloring and attributes as the output pane.
 
 
-<a id="org8618ea1"></a>
+<a id="org99af465"></a>
 
 #### Theme Roles
 
@@ -2186,7 +2186,7 @@ Here is a listing of what roles act as the parent for each of the roles, their p
 | `markdown_hrule`        | Markdown horizontal rules.                | `output`              |
 
 
-<a id="org004fbd0"></a>
+<a id="orgfb8142d"></a>
 
 #### Role Colors and Attributes and Frame Style
 
@@ -2309,7 +2309,7 @@ Each role can have assigned to it a foreground color (`fg:`), a background color
     ```
 
 
-<a id="org83394c1"></a>
+<a id="org316e858"></a>
 
 ### The `themer` helper
 
@@ -2381,7 +2381,7 @@ error:
 ```
 
 
-<a id="org53b18ca"></a>
+<a id="org87266ea"></a>
 
 # Windows differences
 
@@ -2400,7 +2400,7 @@ All demo commands have been tested on Windows 11 with RubyInstaller 3.4. Compare
 -   Exiting Fatty does not restore a saved copy of the screen that was visible before startup.
 
 
-<a id="orgd6e15b8"></a>
+<a id="org6c40ed4"></a>
 
 ## Curses dependency
 

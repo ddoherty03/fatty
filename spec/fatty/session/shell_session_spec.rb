@@ -18,6 +18,7 @@ module Fatty
         screen: screen,
         renderer: renderer,
         modal_active?: modal_active,
+        env: { terminal: "windows-terminal" },
       )
       allow(terminal).to receive(:apply_command)
       allow(terminal).to receive(:render_frame)
@@ -277,6 +278,7 @@ module Fatty
 
         expect(alert.role).to eq(:error)
         expect(alert.text).to include("Undefined key: 544")
+        expect(alert.text).to include("terminal: windows-terminal")
         expect(alert.text).to include("keydefs.yml")
       end
 
